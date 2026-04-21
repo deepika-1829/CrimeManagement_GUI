@@ -1,0 +1,683 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f4f0;
+  --white:#ffffff;
+  --border:#d8d6ce;
+  --border2:#c2bfb5;
+  --text:#1a1916;
+  --text2:#6b6860;
+  --text3:#a09d96;
+  --accent:#1a4480;
+  --accent-light:#e8eef7;
+  --accent2:#c41230;
+  --green:#1a7a3c;
+  --green-light:#e6f4ec;
+  --amber:#9a6200;
+  --amber-light:#fef3dc;
+  --red:#c41230;
+  --red-light:#fce8ec;
+  --blue-light:#e8eef7;
+  --radius:6px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
+
+/* TOP BAR */
+.topbar{background:var(--accent);color:#fff;padding:0 24px;display:flex;align-items:stretch;gap:0;}
+.topbar-brand{display:flex;align-items:center;gap:10px;padding:12px 0;border-right:1px solid rgba(255,255,255,0.15);padding-right:20px;margin-right:4px;}
+.topbar-emblem{width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:600;font-size:13px;}
+.topbar-title{font-size:15px;font-weight:600;letter-spacing:0.2px;}
+.topbar-subtitle{font-size:11px;opacity:0.7;margin-top:1px;}
+.topbar-nav{display:flex;align-items:stretch;margin-left:auto;gap:0;}
+.topbar-btn{background:none;border:none;color:rgba(255,255,255,0.8);padding:0 14px;font-size:13px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;border-bottom:3px solid transparent;transition:all 0.15s;}
+.topbar-btn:hover{color:#fff;background:rgba(255,255,255,0.08);}
+.topbar-btn.active{color:#fff;border-bottom-color:#fff;background:rgba(255,255,255,0.1);}
+.topbar-user{display:flex;align-items:center;gap:8px;padding:0 16px;border-left:1px solid rgba(255,255,255,0.15);margin-left:8px;font-size:13px;color:rgba(255,255,255,0.9);}
+.topbar-avatar{width:28px;height:28px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 57px);}
+.page.active{display:block;}
+
+/* LOGIN */
+#pg-login{display:flex;min-height:calc(100vh - 57px);}
+.login-left{flex:1;background:var(--accent);padding:48px;display:flex;flex-direction:column;justify-content:center;color:#fff;}
+.login-left h1{font-size:28px;font-weight:600;line-height:1.3;margin-bottom:12px;}
+.login-left p{font-size:14px;opacity:0.75;line-height:1.7;max-width:340px;}
+.login-features{margin-top:32px;display:flex;flex-direction:column;gap:12px;}
+.login-feat{display:flex;align-items:center;gap:10px;font-size:13px;opacity:0.85;}
+.feat-dot{width:6px;height:6px;background:#fff;border-radius:50%;flex-shrink:0;}
+.login-right{width:420px;background:var(--white);padding:48px 40px;display:flex;flex-direction:column;justify-content:center;}
+.login-right h2{font-size:20px;font-weight:600;margin-bottom:6px;}
+.login-right p{color:var(--text2);font-size:13px;margin-bottom:28px;}
+.role-select{display:flex;gap:6px;margin-bottom:24px;}
+.role-btn{flex:1;padding:8px 6px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--white);font-size:12px;font-weight:500;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;color:var(--text2);transition:all 0.15s;text-align:center;}
+.role-btn.active{border-color:var(--accent);background:var(--accent-light);color:var(--accent);}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--border);border-radius:var(--radius);padding:9px 12px;font-size:14px;font-family:'IBM Plex Sans',sans-serif;color:var(--text);background:var(--white);outline:none;transition:border-color 0.15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);}
+.field textarea{resize:vertical;min-height:80px;}
+.btn-primary{width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:background 0.15s;}
+.btn-primary:hover{background:#143670;}
+.login-note{text-align:center;margin-top:16px;font-size:12px;color:var(--text3);}
+.login-note a{color:var(--accent);cursor:pointer;}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 57px);}
+.sidebar{width:220px;background:var(--white);border-right:1px solid var(--border);padding:16px 0;flex-shrink:0;}
+.sidebar-section{padding:0 12px;margin-bottom:20px;}
+.sidebar-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;padding:0 8px;margin-bottom:6px;}
+.sidebar-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius);cursor:pointer;color:var(--text2);font-size:13px;transition:all 0.15s;border:none;background:none;width:100%;text-align:left;font-family:'IBM Plex Sans',sans-serif;}
+.sidebar-item:hover{background:var(--bg);color:var(--text);}
+.sidebar-item.active{background:var(--accent-light);color:var(--accent);font-weight:500;}
+.sidebar-icon{width:16px;height:16px;opacity:0.6;font-size:14px;flex-shrink:0;}
+.sidebar-item.active .sidebar-icon{opacity:1;}
+.sidebar-badge{margin-left:auto;background:var(--accent2);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;}
+.main{flex:1;overflow:auto;}
+.main-inner{padding:24px;max-width:960px;}
+
+/* PAGE HEADER */
+.pg-header{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.pg-header h2{font-size:20px;font-weight:600;}
+.pg-header p{color:var(--text2);font-size:13px;margin-top:3px;}
+.pg-header-row{display:flex;align-items:flex-start;justify-content:space-between;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px;border-left:3px solid var(--accent);}
+.stat.green{border-left-color:var(--green);}
+.stat.amber{border-left-color:var(--amber);}
+.stat.red{border-left-color:var(--red);}
+.stat-num{font-size:26px;font-weight:600;font-family:'IBM Plex Mono',monospace;letter-spacing:-1px;}
+.stat-lbl{font-size:12px;color:var(--text2);margin-top:3px;}
+
+/* TABLE */
+.tbl-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;}
+.tbl-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);}
+.tbl-title{font-size:14px;font-weight:600;}
+.tbl-actions{display:flex;gap:8px;align-items:center;}
+.search{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px;background:var(--bg);}
+.search input{border:none;background:none;outline:none;font-size:12px;font-family:'IBM Plex Sans',sans-serif;color:var(--text);width:160px;}
+table{width:100%;border-collapse:collapse;}
+th{padding:9px 18px;text-align:left;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;background:var(--bg);border-bottom:1px solid var(--border);}
+td{padding:11px 18px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text2);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+td:first-child{color:var(--text);font-weight:500;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:3px;font-size:11px;font-weight:500;}
+.badge-initiated{background:var(--blue-light);color:var(--accent);}
+.badge-active{background:var(--amber-light);color:var(--amber);}
+.badge-closed{background:var(--red-light);color:var(--red);}
+.badge-verified{background:var(--green-light);color:var(--green);}
+
+/* BUTTONS */
+.btn{padding:7px 14px;border-radius:var(--radius);font-size:12px;font-weight:500;cursor:pointer;border:1px solid transparent;font-family:'IBM Plex Sans',sans-serif;transition:all 0.15s;}
+.btn-sm{padding:5px 10px;font-size:11px;}
+.btn-blue{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-blue:hover{background:#143670;}
+.btn-outline{background:var(--white);color:var(--text);border-color:var(--border);}
+.btn-outline:hover{border-color:var(--border2);background:var(--bg);}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red);}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green);}
+
+/* FORM CARD */
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;}
+.form-card h3{font-size:14px;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.form-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+
+/* INCIDENT TYPE CARDS */
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.type-card{border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 10px;cursor:pointer;transition:all 0.15s;text-align:center;background:var(--white);}
+.type-card:hover{border-color:var(--accent);background:var(--accent-light);}
+.type-card.sel{border-color:var(--accent);background:var(--accent-light);}
+.type-card-icon{font-size:20px;margin-bottom:6px;}
+.type-card-name{font-size:12px;font-weight:600;color:var(--text);}
+.type-card-desc{font-size:10px;color:var(--text3);margin-top:3px;line-height:1.4;}
+.extra-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:4px;display:none;}
+.extra-box.show{display:block;}
+.extra-box h4{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:12px;}
+
+/* OFFICER CASE CARDS */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.case-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:all 0.15s;}
+.case-card:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.case-card-id{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);margin-bottom:8px;}
+.case-card-title{font-size:13px;font-weight:600;margin-bottom:6px;}
+.case-card-meta{font-size:12px;color:var(--text2);display:flex;flex-direction:column;gap:3px;}
+.case-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--border);}
+
+/* ALERT BOX */
+.alert{padding:10px 14px;border-radius:var(--radius);font-size:13px;margin-bottom:16px;border-left:3px solid;}
+.alert-info{background:var(--accent-light);border-color:var(--accent);color:var(--accent);}
+.alert-success{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.alert-warn{background:var(--amber-light);border-color:var(--amber);color:var(--amber);}
+
+/* PROFILE */
+.profile-grid{display:grid;grid-template-columns:240px 1fr;gap:16px;}
+.profile-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;}
+.profile-avatar{width:72px;height:72px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:600;margin:0 auto 12px;}
+.profile-name{font-size:16px;font-weight:600;}
+.profile-role{display:inline-block;background:var(--accent-light);color:var(--accent);font-size:11px;font-weight:500;padding:3px 10px;border-radius:3px;margin:6px 0 16px;}
+.profile-row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border);font-size:12px;}
+.profile-row-label{color:var(--text2);}
+.profile-row-val{font-weight:500;}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.modal-bg.open{opacity:1;pointer-events:all;}
+.modal{background:var(--white);border-radius:var(--radius);padding:24px;width:100%;max-width:500px;transform:translateY(10px);transition:transform 0.2s;box-shadow:0 8px 32px rgba(0,0,0,0.15);}
+.modal-bg.open .modal{transform:translateY(0);}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.modal-hdr h3{font-size:16px;font-weight:600;}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--text2);font-size:18px;padding:2px 6px;}
+.success-box{text-align:center;padding:16px 0;}
+.success-code{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 20px;font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:500;color:var(--accent);margin:10px 0;}
+
+/* NOTIF */
+.notif-list{display:flex;flex-direction:column;}
+.notif-item{display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);transition:background 0.1s;}
+.notif-item:last-child{border-bottom:none;}
+.notif-item:hover{background:var(--bg);}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0;}
+.notif-dot.read{background:var(--border2);}
+.notif-txt{font-size:13px;font-weight:500;margin-bottom:2px;}
+.notif-sub{font-size:12px;color:var(--text2);}
+.notif-time{font-size:11px;color:var(--text3);margin-top:3px;}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+</style>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-emblem">CMS</div>
+    <div>
+      <div class="topbar-title">Crime Management System</div>
+      <div class="topbar-subtitle">Government of Tamil Nadu</div>
+    </div>
+  </div>
+  <div class="topbar-nav">
+    <button class="topbar-btn active" onclick="showPage('login')">Login</button>
+    <button class="topbar-btn" onclick="showPage('user')">Citizen</button>
+    <button class="topbar-btn" onclick="showPage('report')">Report</button>
+    <button class="topbar-btn" onclick="showPage('officer')">Officer</button>
+    <button class="topbar-btn" onclick="showPage('station')">Station Head</button>
+    <button class="topbar-btn" onclick="showPage('profile')">Profile</button>
+  </div>
+  <div class="topbar-user">
+    <div class="topbar-avatar">R</div>
+    Rahul K.
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="pg-login" class="page active">
+  <div class="login-left">
+    <h1>Citizen Portal<br/>Crime Management System</h1>
+    <p>File and track incidents online. Get real-time updates on your case status from the comfort of your home.</p>
+    <div class="login-features">
+      <div class="login-feat"><div class="feat-dot"></div>File incidents 24/7 online</div>
+      <div class="login-feat"><div class="feat-dot"></div>Track case progress in real time</div>
+      <div class="login-feat"><div class="feat-dot"></div>Download official PDF reports</div>
+      <div class="login-feat"><div class="feat-dot"></div>Email notifications at every step</div>
+    </div>
+  </div>
+  <div class="login-right">
+    <h2>Sign In</h2>
+    <p>Enter your credentials to access the portal</p>
+    <div class="role-select">
+      <button class="role-btn active" onclick="setRole(this)">Citizen</button>
+      <button class="role-btn" onclick="setRole(this)">Officer</button>
+      <button class="role-btn" onclick="setRole(this)">Station Head</button>
+    </div>
+    <div class="field"><label>Email / Username</label><input type="email" placeholder="Enter your email"/></div>
+    <div class="field"><label>Password</label><input type="password" placeholder="Enter your password"/></div>
+    <button class="btn-primary" onclick="showPage('user')">Sign In to Portal</button>
+    <div class="login-note">New citizen? <a onclick="showPage('register')">Register here</a> &nbsp;·&nbsp; <a>Forgot password?</a></div>
+  </div>
+</div>
+
+<!-- CITIZEN DASHBOARD -->
+<div id="pg-user" class="page">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Citizen</div>
+        <button class="sidebar-item active" onclick="setSidebar(this)"><span class="sidebar-icon">▦</span>Dashboard</button>
+        <button class="sidebar-item" onclick="setSidebar(this);showPage('report')"><span class="sidebar-icon">＋</span>Report Incident</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">☰</span>My Incidents</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">↓</span>Downloads</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Account</div>
+        <button class="sidebar-item" onclick="setSidebar(this);showPage('profile')"><span class="sidebar-icon">◯</span>My Profile</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">🔔</span>Notifications <span class="sidebar-badge">2</span></button>
+        <button class="sidebar-item" onclick="showPage('login')"><span class="sidebar-icon">←</span>Logout</button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="main-inner">
+        <div class="pg-header pg-header-row">
+          <div><h2>Welcome, Rahul Krishnan</h2><p>Chennai North — Citizen Portal</p></div>
+          <button class="btn btn-blue" onclick="showPage('report')">+ New Incident</button>
+        </div>
+        <div class="alert alert-info">Your incident <strong>CMS-2026-THEFT-001</strong> has been assigned to Insp. Arjun Sharma.</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Total Incidents</div></div>
+          <div class="stat amber"><div class="stat-num">1</div><div class="stat-lbl">Active</div></div>
+          <div class="stat green"><div class="stat-num">2</div><div class="stat-lbl">Verified</div></div>
+          <div class="stat red"><div class="stat-num">1</div><div class="stat-lbl">Initiated</div></div>
+        </div>
+        <div class="tbl-card">
+          <div class="tbl-head">
+            <div class="tbl-title">My Incidents</div>
+            <div class="tbl-actions">
+              <div class="search"><span style="color:var(--text3);font-size:12px;">🔍</span><input placeholder="Search..."/></div>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Incident ID</th><th>Type</th><th>Filed On</th><th>Officer</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>CMS-2026-THEFT-001</td><td>Petit Larceny</td><td>Mar 20, 2026</td><td>Insp. Sharma</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="openModal('view-modal')">View</button></td></tr>
+              <tr><td>CMS-2026-GRAF-002</td><td>Graffiti</td><td>Mar 10, 2026</td><td>SI. Kumar</td><td><span class="badge badge-verified">Verified</span></td><td><button class="btn btn-outline btn-sm">View</button></td></tr>
+              <tr><td>CMS-2026-LOST-003</td><td>Lost Property</td><td>Feb 28, 2026</td><td>SI. Ravi</td><td><span class="badge badge-verified">Verified</span></td><td><button class="btn btn-outline btn-sm">View</button></td></tr>
+              <tr><td>CMS-2026-MISC-004</td><td>Criminal Mischief</td><td>Mar 23, 2026</td><td>—</td><td><span class="badge badge-initiated">Initiated</span></td><td><button class="btn btn-outline btn-sm">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT INCIDENT -->
+<div id="pg-report" class="page">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Citizen</div>
+        <button class="sidebar-item" onclick="setSidebar(this);showPage('user')"><span class="sidebar-icon">▦</span>Dashboard</button>
+        <button class="sidebar-item active" onclick="setSidebar(this)"><span class="sidebar-icon">＋</span>Report Incident</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">☰</span>My Incidents</button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="main-inner" style="max-width:700px;">
+        <div class="pg-header"><h2>Report New Incident</h2><p>All reports are confidential and reviewed by our officers</p></div>
+        <div class="form-card">
+          <h3>Step 1 — Select Incident Type</h3>
+          <div class="type-grid">
+            <div class="type-card sel" onclick="selType(this,'prop')">
+              <div class="type-card-icon">📦</div>
+              <div class="type-card-name">Lost Property</div>
+              <div class="type-card-desc">Property you cannot locate</div>
+            </div>
+            <div class="type-card" onclick="selType(this,'larc')">
+              <div class="type-card-icon">🚲</div>
+              <div class="type-card-name">Petit Larceny</div>
+              <div class="type-card-desc">Taken without permission ≤ ₹1000</div>
+            </div>
+            <div class="type-card" onclick="selType(this,'misc')">
+              <div class="type-card-icon">🔨</div>
+              <div class="type-card-name">Criminal Mischief</div>
+              <div class="type-card-desc">Intentional property damage</div>
+            </div>
+            <div class="type-card" onclick="selType(this,'graf')">
+              <div class="type-card-icon">🎨</div>
+              <div class="type-card-name">Graffiti</div>
+              <div class="type-card-desc">Drawing or etching on property</div>
+            </div>
+          </div>
+          <div id="extra-prop" class="extra-box show">
+            <h4>Property Details</h4>
+            <div class="form-row">
+              <div class="field"><label>Property Description</label><input placeholder="e.g. Red Honda Activa 2022"/></div>
+              <div class="field"><label>Estimated Value (₹)</label><input type="number" placeholder="Max ₹1000 for larceny"/></div>
+            </div>
+          </div>
+          <div id="extra-graf" class="extra-box">
+            <h4>Upload Graffiti Photo (Required)</h4>
+            <div style="border:2px dashed var(--border2);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;background:var(--bg);">
+              <div style="font-size:24px;margin-bottom:6px;">📸</div>
+              <div style="font-size:13px;color:var(--text2);">Click to upload photo of graffiti</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:4px;">JPG, PNG up to 10MB</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>Step 2 — Incident Details</h3>
+          <div class="form-row">
+            <div class="field"><label>Date of Incident</label><input type="date"/></div>
+            <div class="field"><label>Time of Incident</label><input type="time"/></div>
+          </div>
+          <div class="field"><label>Location</label><input placeholder="e.g. Near Anna Nagar Metro Station, Chennai"/></div>
+          <div class="field"><label>Description</label><textarea placeholder="Describe what happened in detail..."></textarea></div>
+        </div>
+        <div class="form-card">
+          <h3>Step 3 — Your Details (Auto-filled)</h3>
+          <div class="form-row">
+            <div class="field"><label>Full Name</label><input value="Rahul Krishnan" style="background:var(--bg);color:var(--text2);"/></div>
+            <div class="field"><label>Email</label><input value="rahul@email.com" style="background:var(--bg);color:var(--text2);"/></div>
+          </div>
+          <div class="form-footer">
+            <button class="btn btn-outline" onclick="showPage('user')">Cancel</button>
+            <button class="btn btn-blue" onclick="openModal('success-modal')">Submit Report</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFICER DASHBOARD -->
+<div id="pg-officer" class="page">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Officer</div>
+        <button class="sidebar-item active" onclick="setSidebar(this)"><span class="sidebar-icon">▦</span>Dashboard</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">☰</span>My Cases</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">◯</span>Profile</button>
+        <button class="sidebar-item" onclick="showPage('login')"><span class="sidebar-icon">←</span>Logout</button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="main-inner">
+        <div class="pg-header"><h2>Officer Dashboard</h2><p>Insp. Arjun Sharma · Badge #OFC-2241</p></div>
+        <div class="stats">
+          <div class="stat amber"><div class="stat-num">3</div><div class="stat-lbl">Active Cases</div></div>
+          <div class="stat red"><div class="stat-num">8</div><div class="stat-lbl">Closed (Pending)</div></div>
+          <div class="stat green"><div class="stat-num">6</div><div class="stat-lbl">Verified</div></div>
+          <div class="stat"><div class="stat-num">17</div><div class="stat-lbl">Total Assigned</div></div>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Assigned Cases</div>
+        <div class="case-grid">
+          <div class="case-card">
+            <div class="case-card-id">CMS-2026-THEFT-001</div>
+            <div class="case-card-title">Petit Larceny — Bike Theft</div>
+            <div class="case-card-meta"><span>📍 Anna Nagar, Chennai</span><span>👤 Rahul Krishnan</span></div>
+            <div class="case-card-foot"><span class="badge badge-active">Active</span><button class="btn btn-red btn-sm" onclick="alert('Case marked Closed. Sent to Station Head.')">Close Case</button></div>
+          </div>
+          <div class="case-card">
+            <div class="case-card-id">CMS-2026-MISC-007</div>
+            <div class="case-card-title">Criminal Mischief — Car</div>
+            <div class="case-card-meta"><span>📍 T.Nagar, Chennai</span><span>👤 Priya Menon</span></div>
+            <div class="case-card-foot"><span class="badge badge-active">Active</span><button class="btn btn-red btn-sm">Close Case</button></div>
+          </div>
+          <div class="case-card">
+            <div class="case-card-id">CMS-2026-LOST-009</div>
+            <div class="case-card-title">Lost Property — Wallet</div>
+            <div class="case-card-meta"><span>📍 Central Station</span><span>👤 Arun Selvam</span></div>
+            <div class="case-card-foot"><span class="badge badge-closed">Closed</span><span style="font-size:11px;color:var(--text3);">Awaiting verification</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATION HEAD -->
+<div id="pg-station" class="page">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Station Head</div>
+        <button class="sidebar-item active" onclick="setSidebar(this)"><span class="sidebar-icon">▦</span>Dashboard</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">👮</span>Officers</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">☰</span>All Incidents</button>
+        <button class="sidebar-item" onclick="setSidebar(this)"><span class="sidebar-icon">✓</span>Verify Cases <span class="sidebar-badge">3</span></button>
+        <button class="sidebar-item" onclick="showPage('login')"><span class="sidebar-icon">←</span>Logout</button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="main-inner">
+        <div class="pg-header pg-header-row">
+          <div><h2>Station Head Dashboard</h2><p>Chennai North Police Station · DSP Venkat Raman</p></div>
+          <button class="btn btn-blue" onclick="openModal('add-officer-modal')">+ Add Officer</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Total Officers</div></div>
+          <div class="stat amber"><div class="stat-num">14</div><div class="stat-lbl">Open Incidents</div></div>
+          <div class="stat red"><div class="stat-num">3</div><div class="stat-lbl">Pending Verify</div></div>
+          <div class="stat green"><div class="stat-num">42</div><div class="stat-lbl">Verified This Month</div></div>
+        </div>
+        <div class="two-col">
+          <div class="tbl-card">
+            <div class="tbl-head"><div class="tbl-title">Officers</div></div>
+            <table>
+              <thead><tr><th>Name</th><th>Badge</th><th>Active</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Insp. Arjun Sharma</td><td style="font-family:monospace;font-size:11px;">#2241</td><td><span class="badge badge-active">3</span></td><td><button class="btn btn-outline btn-sm" onclick="openModal('assign-modal')">Assign</button></td></tr>
+                <tr><td>SI. Dinesh Kumar</td><td style="font-family:monospace;font-size:11px;">#2187</td><td><span class="badge badge-active">1</span></td><td><button class="btn btn-outline btn-sm" onclick="openModal('assign-modal')">Assign</button></td></tr>
+                <tr><td>SI. Pradeep Ravi</td><td style="font-family:monospace;font-size:11px;">#2310</td><td><span class="badge badge-initiated">0</span></td><td><button class="btn btn-blue btn-sm" onclick="openModal('assign-modal')">Assign</button></td></tr>
+                <tr><td>HC. Murugan R.</td><td style="font-family:monospace;font-size:11px;">#2094</td><td><span class="badge badge-active">2</span></td><td><button class="btn btn-outline btn-sm" onclick="openModal('assign-modal')">Assign</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-card">
+            <div class="tbl-head"><div class="tbl-title">Pending Verification</div></div>
+            <table>
+              <thead><tr><th>Incident ID</th><th>Officer</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>CMS-2026-LOST-009</td><td>SI. Ravi</td><td><button class="btn btn-green btn-sm" onclick="alert('Case verified! Email sent to citizen.')">Verify</button></td></tr>
+                <tr><td>CMS-2026-GRAF-011</td><td>HC. Murugan</td><td><button class="btn btn-green btn-sm">Verify</button></td></tr>
+                <tr><td>CMS-2026-MISC-013</td><td>Insp. Sharma</td><td><button class="btn btn-green btn-sm">Verify</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tbl-card">
+          <div class="tbl-head">
+            <div class="tbl-title">All Incidents</div>
+            <div class="search"><span style="color:var(--text3);font-size:12px;">🔍</span><input placeholder="Search incidents..."/></div>
+          </div>
+          <table>
+            <thead><tr><th>ID</th><th>Type</th><th>Reported By</th><th>Date</th><th>Officer</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>CMS-2026-MISC-004</td><td>Criminal Mischief</td><td>Rahul Krishnan</td><td>Mar 23</td><td style="color:var(--text3);">Unassigned</td><td><span class="badge badge-initiated">Initiated</span></td><td><button class="btn btn-blue btn-sm" onclick="openModal('assign-modal')">Assign</button></td></tr>
+              <tr><td>CMS-2026-THEFT-001</td><td>Petit Larceny</td><td>Rahul Krishnan</td><td>Mar 20</td><td>Insp. Sharma</td><td><span class="badge badge-active">Active</span></td><td><button class="btn btn-outline btn-sm">Reassign</button></td></tr>
+              <tr><td>CMS-2026-GRAF-002</td><td>Graffiti</td><td>Priya Menon</td><td>Mar 10</td><td>SI. Kumar</td><td><span class="badge badge-verified">Verified</span></td><td><button class="btn btn-outline btn-sm">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="pg-profile" class="page">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Account</div>
+        <button class="sidebar-item active"><span class="sidebar-icon">◯</span>My Profile</button>
+        <button class="sidebar-item" onclick="showPage('user')"><span class="sidebar-icon">▦</span>Dashboard</button>
+        <button class="sidebar-item" onclick="showPage('login')"><span class="sidebar-icon">←</span>Logout</button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="main-inner">
+        <div class="pg-header"><h2>My Profile</h2><p>Manage your personal information</p></div>
+        <div class="profile-grid">
+          <div>
+            <div class="profile-card">
+              <div class="profile-avatar">R</div>
+              <div class="profile-name">Rahul Krishnan</div>
+              <div class="profile-role">Citizen</div>
+              <button class="btn btn-outline" style="width:100%;font-size:12px;">Change Photo</button>
+              <div class="profile-row"><span class="profile-row-label">Total Cases</span><span class="profile-row-val">4</span></div>
+              <div class="profile-row"><span class="profile-row-label">Active</span><span class="profile-row-val" style="color:var(--amber);">1</span></div>
+              <div class="profile-row"><span class="profile-row-label">Verified</span><span class="profile-row-val" style="color:var(--green);">2</span></div>
+              <div class="profile-row"><span class="profile-row-label">Member Since</span><span class="profile-row-val">Jan 2026</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="form-card">
+              <h3>Personal Information</h3>
+              <div class="form-row">
+                <div class="field"><label>Full Name</label><input value="Rahul Krishnan"/></div>
+                <div class="field"><label>Email</label><input value="rahul@email.com"/></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label>Phone Number</label><input value="+91 98765 43210"/></div>
+                <div class="field"><label>Date of Birth</label><input type="date" value="1995-06-15"/></div>
+              </div>
+              <div class="field"><label>Address</label><textarea style="min-height:60px;">12, Gandhi Nagar, Anna Nagar West, Chennai - 600040</textarea></div>
+              <div class="form-row">
+                <div class="field"><label>Aadhaar Number</label><input value="XXXX XXXX 4521" style="background:var(--bg);color:var(--text2);"/></div>
+                <div class="field"><label>PAN Number</label><input value="ABCPK1234D" style="background:var(--bg);color:var(--text2);"/></div>
+              </div>
+              <div class="form-footer">
+                <button class="btn btn-outline">Cancel</button>
+                <button class="btn btn-blue">Save Changes</button>
+              </div>
+            </div>
+            <div class="form-card">
+              <h3>Change Password</h3>
+              <div class="field"><label>Current Password</label><input type="password" placeholder="Enter current password"/></div>
+              <div class="form-row">
+                <div class="field"><label>New Password</label><input type="password" placeholder="New password"/></div>
+                <div class="field"><label>Confirm Password</label><input type="password" placeholder="Confirm new password"/></div>
+              </div>
+              <div class="form-footer"><button class="btn btn-blue">Update Password</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="view-modal" onclick="bgClose(event,'view-modal')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Incident Details</h3><button class="modal-close" onclick="closeModal('view-modal')">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="background:var(--accent-light);border-radius:var(--radius);padding:12px;">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:3px;">TRACKING CODE</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:500;color:var(--accent);">CMS-2026-THEFT-001</div>
+      </div>
+      <div class="form-row" style="gap:8px;">
+        <div style="background:var(--bg);border-radius:var(--radius);padding:10px;border:1px solid var(--border);">
+          <div style="font-size:10px;color:var(--text3);margin-bottom:3px;">TYPE</div>
+          <div style="font-size:13px;font-weight:500;">Petit Larceny</div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--radius);padding:10px;border:1px solid var(--border);">
+          <div style="font-size:10px;color:var(--text3);margin-bottom:3px;">STATUS</div>
+          <span class="badge badge-active">Active</span>
+        </div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius);padding:10px;border:1px solid var(--border);">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:4px;">DESCRIPTION</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.6;">My bike was stolen from parking near Bus Stop No.14, Anna Nagar. Red Honda Activa 2022, plate TN-09-AB-1234.</div>
+      </div>
+      <div class="form-row" style="gap:8px;">
+        <div style="background:var(--bg);border-radius:var(--radius);padding:10px;border:1px solid var(--border);">
+          <div style="font-size:10px;color:var(--text3);margin-bottom:3px;">OFFICER ASSIGNED</div>
+          <div style="font-size:13px;font-weight:500;">Insp. Arjun Sharma</div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--radius);padding:10px;border:1px solid var(--border);">
+          <div style="font-size:10px;color:var(--text3);margin-bottom:3px;">FILED ON</div>
+          <div style="font-size:13px;font-weight:500;">Mar 20, 2026</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-footer">
+      <button class="btn btn-outline" onclick="closeModal('view-modal')">Close</button>
+      <button class="btn btn-blue">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="success-modal" onclick="bgClose(event,'success-modal')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Report Submitted</h3><button class="modal-close" onclick="closeModal('success-modal')">✕</button></div>
+    <div class="success-box">
+      <div style="font-size:40px;margin-bottom:12px;">✅</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:8px;">Incident filed successfully</div>
+      <div style="color:var(--text2);font-size:13px;margin-bottom:10px;">Your tracking code:</div>
+      <div class="success-code">CMS-2026-LOST-005</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-top:8px;">Emailed to <strong>rahul@email.com</strong><br/>A PDF report has been generated.<br/>An officer will be assigned shortly.</div>
+    </div>
+    <div class="form-footer">
+      <button class="btn btn-outline" onclick="closeModal('success-modal');showPage('user')">Back to Dashboard</button>
+      <button class="btn btn-blue">Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="assign-modal" onclick="bgClose(event,'assign-modal')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Assign Officer</h3><button class="modal-close" onclick="closeModal('assign-modal')">✕</button></div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:16px;">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:3px;">INCIDENT</div>
+      <div style="font-size:14px;font-weight:600;">CMS-2026-MISC-004 — Criminal Mischief</div>
+    </div>
+    <div class="field"><label>Select Officer (sorted by least active cases)</label>
+      <select>
+        <option>SI. Pradeep Ravi — 0 active cases ★ Recommended</option>
+        <option>SI. Dinesh Kumar — 1 active case</option>
+        <option>HC. Murugan R. — 2 active cases</option>
+        <option>Insp. Arjun Sharma — 3 active cases</option>
+      </select>
+    </div>
+    <div class="form-footer">
+      <button class="btn btn-outline" onclick="closeModal('assign-modal')">Cancel</button>
+      <button class="btn btn-blue" onclick="closeModal('assign-modal');alert('Officer assigned! Incident status → Active. Email sent to citizen.')">Assign & Notify</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="add-officer-modal" onclick="bgClose(event,'add-officer-modal')">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Add New Officer</h3><button class="modal-close" onclick="closeModal('add-officer-modal')">✕</button></div>
+    <div class="form-row">
+      <div class="field"><label>Full Name</label><input placeholder="Officer full name"/></div>
+      <div class="field"><label>Badge Number</label><input placeholder="e.g. #2345"/></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Email</label><input placeholder="officer@cms.gov.in"/></div>
+      <div class="field"><label>Phone</label><input placeholder="+91 XXXXX XXXXX"/></div>
+    </div>
+    <div class="field"><label>Rank</label>
+      <select><option>Inspector</option><option>Sub Inspector</option><option>Head Constable</option><option>Constable</option></select>
+    </div>
+    <div class="form-footer">
+      <button class="btn btn-outline" onclick="closeModal('add-officer-modal')">Cancel</button>
+      <button class="btn btn-blue">Add Officer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages = {login:'pg-login',user:'pg-user',report:'pg-report',officer:'pg-officer',station:'pg-station',profile:'pg-profile'};
+function showPage(id){
+  Object.values(pages).forEach(p=>{const el=document.getElementById(p);if(el)el.classList.remove('active');});
+  const pg=document.getElementById(pages[id]);if(pg)pg.classList.add('active');
+  document.querySelectorAll('.topbar-btn').forEach((b,i)=>{b.classList.remove('active');});
+  const keys=Object.keys(pages);const idx=keys.indexOf(id);
+  if(idx>=0)document.querySelectorAll('.topbar-btn')[idx]?.classList.add('active');
+}
+function setRole(el){document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function setSidebar(el){el.closest('.sidebar').querySelectorAll('.sidebar-item').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function selType(el,type){
+  document.querySelectorAll('.type-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');
+  document.getElementById('extra-prop').classList.remove('show');
+  document.getElementById('extra-graf').classList.remove('show');
+  if(type==='graf')document.getElementById('extra-graf').classList.add('show');
+  else document.getElementById('extra-prop').classList.add('show');
+}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function bgClose(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+</script>
